@@ -1,0 +1,41 @@
+[
+  {
+    "id": 101,
+    "subject": "DSA",
+    "topic": "Arrays",
+    "subtopic": "Basics",
+    "difficulty": "easy",
+    "question": "What is an array?",
+    "answer": "collection elements fixed datatype",
+    "hint": "Think contiguous memory.",
+    "explanation": "Arrays store multiple elements of the same data type in contiguous memory locations.",
+    "tags": ["arrays", "basics"],
+    "prerequisites": ["variables"]
+  },
+  {
+    "id": 102,
+    "subject": "DSA",
+    "topic": "Searching",
+    "subtopic": "Binary Search",
+    "difficulty": "medium",
+    "question": "What is the key idea behind binary search?",
+    "answer": "halve sorted array repeatedly",
+    "hint": "Compare the middle element.",
+    "explanation": "Binary search repeatedly halves a sorted search space until the target is found or eliminated.",
+    "tags": ["searching", "binary search"],
+    "prerequisites": ["arrays", "sorting"]
+  },
+  {
+    "id": 103,
+    "subject": "DSA",
+    "topic": "Trees",
+    "subtopic": "Traversal",
+    "difficulty": "hard",
+    "question": "What is inorder traversal of a binary tree?",
+    "answer": "left root right",
+    "hint": "Visit left subtree before the root.",
+    "explanation": "Inorder traversal visits the left subtree, then the root node, then the right subtree.",
+    "tags": ["trees", "traversal"],
+    "prerequisites": ["recursion"]
+  }
+]

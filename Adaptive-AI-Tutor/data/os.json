@@ -1,0 +1,41 @@
+[
+  {
+    "id": 301,
+    "subject": "OS",
+    "topic": "Processes",
+    "subtopic": "Basics",
+    "difficulty": "easy",
+    "question": "What is a process?",
+    "answer": "program in execution",
+    "hint": "Think of a running program.",
+    "explanation": "A process is a program that is currently being executed by the operating system.",
+    "tags": ["process", "execution"],
+    "prerequisites": ["programs"]
+  },
+  {
+    "id": 302,
+    "subject": "OS",
+    "topic": "Scheduling",
+    "subtopic": "CPU Scheduling",
+    "difficulty": "medium",
+    "question": "What is CPU scheduling?",
+    "answer": "select next process cpu",
+    "hint": "The OS decides who gets the processor next.",
+    "explanation": "CPU scheduling decides which ready process gets access to the CPU next.",
+    "tags": ["scheduling", "cpu"],
+    "prerequisites": ["processes"]
+  },
+  {
+    "id": 303,
+    "subject": "OS",
+    "topic": "Deadlocks",
+    "subtopic": "Conditions",
+    "difficulty": "hard",
+    "question": "Name one necessary condition for deadlock.",
+    "answer": "mutual exclusion",
+    "hint": "Think about resources that only one process can use at a time.",
+    "explanation": "Deadlock requires mutual exclusion, hold and wait, no preemption, and circular wait.",
+    "tags": ["deadlock", "resources"],
+    "prerequisites": ["processes"]
+  }
+]

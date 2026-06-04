@@ -1,0 +1,41 @@
+[
+  {
+    "id": 401,
+    "subject": "Python",
+    "topic": "Variables",
+    "subtopic": "Basics",
+    "difficulty": "easy",
+    "question": "What is a variable in Python?",
+    "answer": "named reference to a value",
+    "hint": "Think of a label that stores data.",
+    "explanation": "A variable is a name that refers to a value stored in memory.",
+    "tags": ["python", "basics"],
+    "prerequisites": []
+  },
+  {
+    "id": 402,
+    "subject": "Python",
+    "topic": "Functions",
+    "subtopic": "Parameters",
+    "difficulty": "medium",
+    "question": "What is the purpose of a function parameter?",
+    "answer": "input value for function",
+    "hint": "It lets data flow into the function.",
+    "explanation": "Parameters are named placeholders that receive values when a function is called.",
+    "tags": ["python", "functions"],
+    "prerequisites": ["variables"]
+  },
+  {
+    "id": 403,
+    "subject": "Python",
+    "topic": "OOP",
+    "subtopic": "Inheritance",
+    "difficulty": "hard",
+    "question": "What does inheritance allow in Python?",
+    "answer": "reuse parent class behavior",
+    "hint": "A child class can share and extend behavior.",
+    "explanation": "Inheritance allows a class to reuse and extend behavior from another class.",
+    "tags": ["python", "oop"],
+    "prerequisites": ["functions"]
+  }
+]

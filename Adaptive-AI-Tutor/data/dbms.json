@@ -1,0 +1,41 @@
+[
+  {
+    "id": 201,
+    "subject": "DBMS",
+    "topic": "Normalization",
+    "subtopic": "1NF",
+    "difficulty": "easy",
+    "question": "What does 1NF remove?",
+    "answer": "repeating groups",
+    "hint": "Think duplicate data clusters.",
+    "explanation": "First Normal Form removes repeating groups and ensures atomic values.",
+    "tags": ["normalization", "1nf"],
+    "prerequisites": ["tables"]
+  },
+  {
+    "id": 202,
+    "subject": "DBMS",
+    "topic": "Keys",
+    "subtopic": "Candidate Key",
+    "difficulty": "medium",
+    "question": "What is a candidate key?",
+    "answer": "minimal unique identifier",
+    "hint": "It uniquely identifies a row with no extra attributes.",
+    "explanation": "A candidate key is a minimal set of attributes that uniquely identifies a record.",
+    "tags": ["keys", "relationships"],
+    "prerequisites": ["relations"]
+  },
+  {
+    "id": 203,
+    "subject": "DBMS",
+    "topic": "Transactions",
+    "subtopic": "ACID",
+    "difficulty": "hard",
+    "question": "What does atomicity guarantee in a transaction?",
+    "answer": "all or nothing",
+    "hint": "Either every step happens or none of them do.",
+    "explanation": "Atomicity guarantees that a transaction is fully completed or fully rolled back.",
+    "tags": ["transactions", "acid"],
+    "prerequisites": ["concurrency"]
+  }
+]
