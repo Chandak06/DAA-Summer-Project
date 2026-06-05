@@ -1,4 +1,4 @@
-from .fallback_library import FALLBACK_EXAMPLES
+from .fallback_library import get_fallback_example
 from .ollama_client import ask_llm
 
 
@@ -19,4 +19,4 @@ Rules:
     try:
         return ask_llm(prompt)
     except Exception:
-        return FALLBACK_EXAMPLES.get(topic, "Example not available.")
+        return get_fallback_example(topic)

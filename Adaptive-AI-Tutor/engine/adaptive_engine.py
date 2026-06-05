@@ -2,6 +2,10 @@ from __future__ import annotations
 
 from utils import clamp, evaluate_keyword_answer, normalize_question, normalize_text
 
+from knowledge_graph import build_topic_graph, summarize_graph
+from recommendation_engine import build_recommendation
+from student_profile import StudentProfile
+
 from .confidence import ConfidenceEstimator
 from .mastery import MasteryTracker, classify_mastery_level
 from .question_selector import DIFFICULTY_ORDER, QuestionSelector
@@ -20,7 +24,17 @@ def _difficulty_name(index):
     return DIFFICULTY_ORDER[int(index)]
 
 
-def build_adaptive_decision(correct, confidence_level, mastery_score=50, current_difficulty="easy", correct_streak=0, wrong_streak=0):
+def build_adaptive_decision(
+    correct,
+    confidence_level,
+    mastery_score=50,
+    current_difficulty="easy",
+    correct_streak=0,
+    wrong_streak=0,
+    learning_speed=None,
+    confidence_calibration=None,
+    previous_accuracy=None,
+):
     confidence_level = str(confidence_level).lower()
     current_index = _difficulty_index(current_difficulty)
     mastery_score = clamp(mastery_score, 0, 100)
@@ -54,7 +68,7 @@ def build_adaptive_decision(correct, confidence_level, mastery_score=50, current
             reason.append("wrong answer with high confidence")
         else:
             next_index = max(current_index - 1, 0)
-            mode = "easier_question"
+            mode = "bridge_prerequisite" if mastery_score < 40 else "easier_question"
             feedback = "step_back_for_support"
             reason.append("wrong answer with low or medium confidence")
 
@@ -71,6 +85,26 @@ def build_adaptive_decision(correct, confidence_level, mastery_score=50, current
     if wrong_streak >= 2 and not correct:
         next_index = max(next_index - 1, 0)
         reason.append("wrong streak requires reinforcement")
+
+    if learning_speed is not None:
+        if float(learning_speed) >= 70 and correct:
+            next_index = min(next_index + 1, len(DIFFICULTY_ORDER) - 1)
+            reason.append("fast learning pace supports acceleration")
+        elif float(learning_speed) <= 35 and not correct:
+            next_index = max(next_index - 1, 0)
+            reason.append("slow learning pace needs smaller steps")
+
+    if confidence_calibration is not None:
+        if float(confidence_calibration) < 50 and not correct:
+            mode = "conceptual_hint"
+            feedback = "confidence_mismatch_requires_support"
+            reason.append("low confidence calibration requires explanation")
+
+    if previous_accuracy is not None:
+        if float(previous_accuracy) < 40 and not correct:
+            mode = "bridge_prerequisite"
+            feedback = "remediate_foundations"
+            reason.append("low accuracy suggests prerequisite gap")
 
     next_difficulty = _difficulty_name(next_index)
 
@@ -94,6 +128,8 @@ class AdaptiveLearningEngine:
         self.confidence_estimator = ConfidenceEstimator()
         self.mastery_tracker = MasteryTracker()
         self.question_selector = QuestionSelector()
+        self.knowledge_graph = build_topic_graph(self.questions)
+        self.student_profile = StudentProfile()
         self.history = []
 
     def available_subjects(self):
@@ -109,7 +145,13 @@ class AdaptiveLearningEngine:
         self.student_state.wrong_streak = 0
 
     def select_next_question(self, reference_question=None, weak_topics=None):
-        return self.question_selector.select(self.questions, self.student_state, reference_question, weak_topics)
+        return self.question_selector.select(
+            self.questions,
+            self.student_state,
+            reference_question,
+            weak_topics,
+            knowledge_graph=self.knowledge_graph,
+        )
 
     def evaluate_attempt(self, question, user_answer):
         return evaluate_keyword_answer(question, user_answer)
@@ -128,6 +170,8 @@ class AdaptiveLearningEngine:
         next_correct_streak = self.student_state.correct_streak + 1 if correct else 0
         next_wrong_streak = self.student_state.wrong_streak + 1 if not correct else 0
 
+        profile_summary = self.student_profile.update_attempt(question, correct, confidence["score"], time_taken, used_hint)
+
         decision = build_adaptive_decision(
             correct,
             confidence["level"],
@@ -135,6 +179,19 @@ class AdaptiveLearningEngine:
             current_difficulty=self.student_state.current_difficulty,
             correct_streak=next_correct_streak,
             wrong_streak=next_wrong_streak,
+            learning_speed=self.student_profile.learning_speed,
+            confidence_calibration=self.student_profile.confidence_calibration,
+            previous_accuracy=self.student_profile.accuracy,
+        )
+
+        recommendation = build_recommendation(
+            question,
+            mastery_update,
+            self.student_profile,
+            weak_topics=None,
+            graph=self.knowledge_graph,
+            decision={**decision, "correct": correct},
+            history=self.history,
         )
 
         self.student_state.mastery_score = mastery_update["mastery_score"]
@@ -149,6 +206,9 @@ class AdaptiveLearningEngine:
             "mastery": mastery_update,
             "decision": decision,
             "mastery_level": classify_mastery_level(self.student_state.mastery_score),
+            "profile": profile_summary,
+            "recommendation": recommendation,
+            "knowledge_graph": summarize_graph(self.knowledge_graph),
         }
 
         self.history.append(
@@ -162,6 +222,8 @@ class AdaptiveLearningEngine:
                 "confidence_score": confidence["score"],
                 "confidence_level": confidence["level"],
                 "used_hint": used_hint,
+                "learning_speed": self.student_profile.learning_speed,
+                "confidence_calibration": self.student_profile.confidence_calibration,
             }
         )
 

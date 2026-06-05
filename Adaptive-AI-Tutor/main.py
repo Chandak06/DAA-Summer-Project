@@ -76,6 +76,7 @@ def run_adaptive_quiz():
         print("Mastery score:", result["mastery"]["mastery_score"])
         print("Mastery level:", result["mastery_level"])
         print("Next difficulty:", result["decision"]["next_difficulty"])
+        print("Recommendation:", result["recommendation"]["action"], "->", result["recommendation"]["recommended_topic"])
 
         if not evaluation["correct"] and question.get("explanation"):
             print("Explanation:", question["explanation"])
@@ -90,12 +91,14 @@ def run_adaptive_quiz():
         if continue_choice == "quit":
             break
 
-    report = build_progress_report(engine.history, engine.mastery_tracker.mastery_state)
+    report = build_progress_report(engine.history, engine.mastery_tracker.mastery_state, engine.student_profile)
     print("Total attempts:", report["total_attempts"])
     print("Accuracy:", report["accuracy"], "%")
     print("Average time:", report["average_time"], "seconds")
     print("Average confidence:", report["average_confidence"])
     print("Weak topics:", _format_topics(report["weak_topics"]))
+    print("Confidence calibration:", report["confidence_calibration"])
+    print("Learning velocity:", report["learning_velocity"])
 
 
 def main():

@@ -1,4 +1,4 @@
-from .fallback_library import FALLBACK_EXPLANATIONS
+from .fallback_library import get_fallback_explanation
 from .ollama_client import ask_llm
 
 
@@ -22,4 +22,4 @@ Rules:
     try:
         return ask_llm(prompt)
     except Exception:
-        return FALLBACK_EXPLANATIONS.get(topic, "Explanation not available.")
+        return get_fallback_explanation(topic)

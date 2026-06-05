@@ -1,0 +1,48 @@
+{
+  "members": {
+    "member_1": "Learning Content Lead",
+    "member_2": "Adaptive Logic Lead",
+    "member_3": "AI Assistance Lead",
+    "member_4": "Testing and Analytics Lead"
+  },
+  "subjects": [
+    {
+      "name": "DSA",
+      "topics": [
+        {"name": "Arrays", "subtopics": ["Basics"], "prerequisites": ["variables"], "learning_objective": "Explain array storage and indexing"},
+        {"name": "Searching", "subtopics": ["Binary Search"], "prerequisites": ["arrays", "sorting"], "learning_objective": "Explain divide-and-conquer search"},
+        {"name": "Trees", "subtopics": ["Traversal"], "prerequisites": ["recursion"], "learning_objective": "Explain tree traversal order"},
+        {"name": "Stacks", "subtopics": ["LIFO"], "prerequisites": ["arrays"], "learning_objective": "Explain LIFO access pattern"},
+        {"name": "Queues", "subtopics": ["FIFO"], "prerequisites": ["arrays"], "learning_objective": "Explain FIFO access pattern"}
+      ]
+    },
+    {
+      "name": "DBMS",
+      "topics": [
+        {"name": "Normalization", "subtopics": ["1NF"], "prerequisites": ["tables"], "learning_objective": "Explain reduction of redundancy"},
+        {"name": "Keys", "subtopics": ["Candidate Key", "Primary Key"], "prerequisites": ["relations"], "learning_objective": "Explain database uniqueness and relationships"},
+        {"name": "Relationships", "subtopics": ["Foreign Key"], "prerequisites": ["keys"], "learning_objective": "Explain table references"},
+        {"name": "Transactions", "subtopics": ["ACID"], "prerequisites": ["concurrency"], "learning_objective": "Explain transaction properties"}
+      ]
+    },
+    {
+      "name": "OS",
+      "topics": [
+        {"name": "Processes", "subtopics": ["Basics", "Threads"], "prerequisites": ["programs"], "learning_objective": "Explain execution and process management"},
+        {"name": "Scheduling", "subtopics": ["CPU Scheduling"], "prerequisites": ["processes"], "learning_objective": "Explain CPU allocation strategies"},
+        {"name": "Memory Management", "subtopics": ["Paging"], "prerequisites": ["processes"], "learning_objective": "Explain paging and memory allocation"},
+        {"name": "Deadlocks", "subtopics": ["Conditions"], "prerequisites": ["processes"], "learning_objective": "Explain deadlock conditions"}
+      ]
+    },
+    {
+      "name": "Python",
+      "topics": [
+        {"name": "Variables", "subtopics": ["Basics"], "prerequisites": [], "learning_objective": "Explain variable naming and assignment"},
+        {"name": "Functions", "subtopics": ["Parameters"], "prerequisites": ["variables"], "learning_objective": "Explain reusable code blocks"},
+        {"name": "Data Structures", "subtopics": ["List Comprehension"], "prerequisites": ["variables", "functions"], "learning_objective": "Explain compact list creation"},
+        {"name": "Advanced Functions", "subtopics": ["Decorators"], "prerequisites": ["functions"], "learning_objective": "Explain function wrapping"},
+        {"name": "OOP", "subtopics": ["Inheritance"], "prerequisites": ["functions"], "learning_objective": "Explain inheritance and reuse"}
+      ]
+    }
+  ]
+}

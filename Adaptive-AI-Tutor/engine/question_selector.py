@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import random
 
+from knowledge_graph import relationship_score
 from utils import normalize_text
 
 
@@ -67,7 +68,7 @@ def _weak_topic_keys(weak_topics):
     return topic_keys, scoped_keys
 
 
-def _sort_candidates(candidates, target_difficulty, subject_filter, reinforcement_topic, reinforcement_subtopic, reference_question, used_ids):
+def _sort_candidates(candidates, target_difficulty, subject_filter, reinforcement_topic, reinforcement_subtopic, reference_question, used_ids, knowledge_graph=None):
     scored_candidates = []
     reference_topic = _topic_key(reference_question or {})
     reference_subtopic = _subtopic_key(reference_question or {})
@@ -93,6 +94,9 @@ def _sort_candidates(candidates, target_difficulty, subject_filter, reinforcemen
         if reference_subtopic and _subtopic_key(question) == reference_subtopic:
             score += 10
 
+        if knowledge_graph:
+            score += relationship_score(question, reference_question or {}, knowledge_graph)
+
         if question.get("id") not in used_ids:
             score += 8
 
@@ -113,6 +117,7 @@ def select_next_question(
     allow_repeats=False,
     reinforcement_topic=None,
     reinforcement_subtopic=None,
+    knowledge_graph=None,
 ):
     weak_topics, weak_scoped_topics = _weak_topic_keys(weak_topics)
     used_ids = set(used_ids or [])
@@ -160,6 +165,7 @@ def select_next_question(
         reinforcement_subtopic,
         reference_question,
         used_ids,
+        knowledge_graph=knowledge_graph,
     )
     return scored_candidates[0][1] if scored_candidates else None
 
@@ -169,7 +175,7 @@ def get_question(questions, difficulty):
 
 
 class QuestionSelector:
-    def select(self, questions, state, reference_question=None, weak_topics=None):
+    def select(self, questions, state, reference_question=None, weak_topics=None, knowledge_graph=None):
         return select_next_question(
             questions,
             difficulty=state.current_difficulty,
@@ -179,4 +185,5 @@ class QuestionSelector:
             reference_question=reference_question,
             reinforcement_topic=state.reinforcement_topic,
             reinforcement_subtopic=state.reinforcement_subtopic,
+            knowledge_graph=knowledge_graph,
         )

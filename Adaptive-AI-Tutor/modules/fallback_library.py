@@ -22,6 +22,31 @@ Each node contains data and a reference to the next node.
 Linked Lists allow dynamic memory allocation.
 Example: Train compartments connected together.
 """,
+    "Variables": """
+A variable is a named reference to a value stored in memory.
+It helps a program keep and reuse data.
+Example: age = 19 stores a student age.
+""",
+    "Functions": """
+A function is a reusable block of code that performs a task.
+It can take input and return output.
+Example: a calculator function that adds two numbers.
+""",
+    "Processes": """
+A process is a program that is currently executing.
+The operating system manages its memory and CPU time.
+Example: a browser tab running independently.
+""",
+    "Normalization": """
+Normalization organizes database tables to reduce redundancy and improve consistency.
+It breaks data into smaller related tables.
+Example: separating student and department data.
+""",
+    "Keys": """
+Database keys identify records and create relationships between tables.
+They help maintain uniqueness and link data safely.
+Example: a student ID that uniquely identifies one student.
+""",
 }
 
 FALLBACK_EXAMPLES = {
@@ -29,4 +54,32 @@ FALLBACK_EXAMPLES = {
     "Stack": "A stack of plates in a cafeteria.",
     "Queue": "People standing in a ticket line.",
     "Linked List": "Train compartments connected together.",
+    "Variables": "A label on a storage box.",
+    "Functions": "A vending machine that gives an item after input.",
+    "Processes": "A person actively performing a task.",
+    "Normalization": "Organizing books into labeled shelves.",
 }
+
+
+def get_fallback_explanation(topic):
+    normalized_topic = str(topic or "").strip()
+    if normalized_topic in FALLBACK_EXPLANATIONS:
+        return FALLBACK_EXPLANATIONS[normalized_topic].strip()
+
+    for key, value in FALLBACK_EXPLANATIONS.items():
+        if key.lower() in normalized_topic.lower():
+            return value.strip()
+
+    return "Explanation not available."
+
+
+def get_fallback_example(topic):
+    normalized_topic = str(topic or "").strip()
+    if normalized_topic in FALLBACK_EXAMPLES:
+        return FALLBACK_EXAMPLES[normalized_topic]
+
+    for key, value in FALLBACK_EXAMPLES.items():
+        if key.lower() in normalized_topic.lower():
+            return value
+
+    return "Example not available."

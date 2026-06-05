@@ -28,7 +28,7 @@ class StudentState:
         self.last_question_id = question.get("id")
         self.used_question_ids.add(question.get("id"))
 
-        if mode in {"reinforcement", "retry_similar_concept", "easier_question"}:
+        if mode in {"reinforcement", "retry_similar_concept", "easier_question", "bridge_prerequisite"}:
             self.reinforcement_topic = str(question.get("topic", "")).strip() or None
             self.reinforcement_subtopic = str(question.get("subtopic", "")).strip() or None
         else:
