@@ -7,6 +7,7 @@ from recommendation_engine import build_recommendation
 from student_profile import StudentProfile
 
 from .confidence import ConfidenceEstimator
+from .difficulty_classifier import DifficultyClassifier
 from .mastery import MasteryTracker, classify_mastery_level
 from .question_selector import DIFFICULTY_ORDER, QuestionSelector
 from .student_state import StudentState

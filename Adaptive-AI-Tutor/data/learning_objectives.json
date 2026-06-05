@@ -1,0 +1,26 @@
+{
+  "Arrays": {
+    "Recognition": "Identify what an array stores and how indexing works.",
+    "Understanding": "Explain contiguous memory and fixed-size storage.",
+    "Application": "Use arrays for simple storage and traversal problems.",
+    "Debugging": "Find indexing and bounds errors in array code."
+  },
+  "Stack": {
+    "Recognition": "Identify LIFO behavior and push/pop operations.",
+    "Understanding": "Explain stack order with simple examples.",
+    "Application": "Apply stack operations to evaluate a problem.",
+    "Debugging": "Detect stack overflow, underflow, and logic mistakes."
+  },
+  "Queue": {
+    "Recognition": "Identify FIFO behavior and enqueue/dequeue operations.",
+    "Understanding": "Explain queue order with everyday analogies.",
+    "Application": "Apply queues to scheduling and buffering tasks.",
+    "Debugging": "Detect front/rear pointer mistakes and empty-queue errors."
+  },
+  "Linked List": {
+    "Recognition": "Identify node-based data storage.",
+    "Understanding": "Explain next pointers and dynamic allocation.",
+    "Application": "Use linked lists in insert/delete problems.",
+    "Debugging": "Find broken links, null pointer mistakes, and traversal bugs."
+  }
+}

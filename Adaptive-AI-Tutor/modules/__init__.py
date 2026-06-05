@@ -3,4 +3,5 @@ from .ai_module import get_ai_tools
 from .example_generator import get_example
 from .explanation_generator import get_explanation
 from .hint_generator import get_hint
+from .question_generator import generate_question, generate_question_pack
 from .wrong_answer_explainer import explain_wrong_answer

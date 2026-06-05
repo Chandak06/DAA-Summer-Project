@@ -1,0 +1,10 @@
+{
+  "Arrays": [],
+  "Stack": ["Arrays"],
+  "Queue": ["Stack"],
+  "Linked List": ["Arrays", "Stack"],
+  "Recognition": [],
+  "Understanding": ["Recognition"],
+  "Application": ["Understanding"],
+  "Debugging": ["Application"]
+}
