@@ -4,10 +4,12 @@ import random
 
 from knowledge_graph import relationship_score
 from utils import normalize_text
-
+from engine.difficulty_classifier import (
+    QuestionMetrics,
+    evaluate_question
+)
 
 DIFFICULTY_ORDER = ["easy", "medium", "hard"]
-
 
 def _difficulty_index(difficulty):
     try:
@@ -96,6 +98,30 @@ def _sort_candidates(candidates, target_difficulty, subject_filter, reinforcemen
 
         if knowledge_graph:
             score += relationship_score(question, reference_question or {}, knowledge_graph)
+
+        difficulty_metrics = question.get("difficulty_metrics") or question.get("analytics")
+        if isinstance(difficulty_metrics, dict):
+            dynamic_metrics = QuestionMetrics(
+                accuracy_rate=float(difficulty_metrics.get("accuracy_rate", 50.0)) * 100 if difficulty_metrics.get("accuracy_rate", 1) <= 1 else float(difficulty_metrics.get("accuracy_rate", 50.0)),
+                avg_solve_time=float(difficulty_metrics.get("avg_solve_time_seconds", difficulty_metrics.get("avg_solve_time", 0.0))),
+                max_expected_time=float(difficulty_metrics.get("expected_solve_time_seconds", difficulty_metrics.get("max_expected_time", 300.0))),
+                hint_usage_rate=float(difficulty_metrics.get("hint_usage_rate", 0.0)) * 100 if difficulty_metrics.get("hint_usage_rate", 1) <= 1 else float(difficulty_metrics.get("hint_usage_rate", 0.0)),
+                avg_attempts=float(difficulty_metrics.get("avg_attempts", 1.0)),
+                topic_complexity=float(difficulty_metrics.get("topic_complexity", 1.0)),
+                code_complexity=float(difficulty_metrics.get("code_complexity", 1.0)),
+                confidence_trend=float(difficulty_metrics.get("confidence_trend", 50.0)),
+                sample_size=int(difficulty_metrics.get("sample_size", 0)),
+                topic=str(question.get("topic", "")),
+                tags=list(question.get("tags", [])),
+                prerequisites=list(question.get("prerequisites", [])),
+                code_features=list(difficulty_metrics.get("code_features", question.get("code_features", []))),
+            )
+            evaluated = evaluate_question(dynamic_metrics)
+            if evaluated["difficulty_label"] == "Hard":
+                score += 10
+            elif evaluated["difficulty_label"] == "Easy":
+                score -= 4
+            score += max(0, 8 - abs(evaluated["difficulty_score"] - 50) / 10)
 
         if question.get("id") not in used_ids:
             score += 8

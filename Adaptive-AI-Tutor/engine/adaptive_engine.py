@@ -131,6 +131,7 @@ class AdaptiveLearningEngine:
         self.knowledge_graph = build_topic_graph(self.questions)
         self.student_profile = StudentProfile()
         self.history = []
+        self.difficulty_classifier = DifficultyClassifier()
 
     def available_subjects(self):
         return sorted({question.get("subject", "General") for question in self.questions})
@@ -226,5 +227,13 @@ class AdaptiveLearningEngine:
                 "confidence_calibration": self.student_profile.confidence_calibration,
             }
         )
+
+        difficulty_metrics = self.difficulty_classifier.build_metrics_from_history(question, self.history, self.student_profile.summary())
+        difficulty_decision = self.difficulty_classifier.classify(difficulty_metrics)
+        result["difficulty"] = self.difficulty_classifier.explain(difficulty_metrics, difficulty_decision)
+        result["decision"]["difficulty_label"] = difficulty_decision.difficulty_label
+        result["decision"]["difficulty_score"] = difficulty_decision.difficulty_score
+        result["decision"]["difficulty_confidence"] = difficulty_decision.confidence_level
+        result["decision"]["difficulty_reason"] = difficulty_decision.explanation
 
         return result

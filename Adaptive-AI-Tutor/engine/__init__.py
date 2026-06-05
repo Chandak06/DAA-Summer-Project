@@ -1,5 +1,16 @@
 from .adaptive_engine import AdaptiveLearningEngine, build_adaptive_decision, next_difficulty
-from .confidence import ConfidenceEstimator, estimate_confidence, estimate_confidence_score
+from .confidence import ConfidenceEstimator, ConfidenceProfile, estimate_confidence, estimate_confidence_score, estimate_confidence_level_from_time
+from .difficulty_classifier import (
+    DifficultyClassifier,
+    DifficultyDecision,
+    QuestionMetrics,
+    calculate_difficulty_score,
+    classify_question,
+    classify_question_dynamic,
+    classify_time_confidence,
+    evaluate_question,
+    expected_solve_time_seconds,
+)
 from .mastery import (
     MasteryTracker,
     classify_mastery_level,

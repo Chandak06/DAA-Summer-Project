@@ -1,0 +1,29 @@
+{
+  "question_id": 104,
+  "subject": "DSA",
+  "topic": "Stacks",
+  "subtopic": "LIFO",
+  "difficulty_label": "Easy",
+  "difficulty_score": 29.4,
+  "topic_complexity": 1.2,
+  "code_complexity": 1.0,
+  "expected_solve_time_seconds": 120,
+  "answer_keywords": ["last", "first", "out"],
+  "analytics": {
+    "accuracy_rate": 0.91,
+    "avg_solve_time_seconds": 88,
+    "hint_usage_rate": 0.08,
+    "avg_attempts": 1.1,
+    "confidence_trend": 82
+  },
+  "dependencies": ["arrays", "variables"],
+  "code_features": ["conditionals"],
+  "revision_history": [
+    {
+      "timestamp": "2026-06-05T10:00:00Z",
+      "difficulty_label": "Easy",
+      "difficulty_score": 29.4,
+      "reason": "high accuracy and low retry rate"
+    }
+  ]
+}
