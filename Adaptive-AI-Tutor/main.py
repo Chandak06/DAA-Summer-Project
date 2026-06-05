@@ -3,6 +3,7 @@ import time
 from analytics import build_progress_report
 from engine import AdaptiveLearningEngine, detect_weak_topics
 from utils import load_questions, normalize_text
+from response_toolkit import run_response_toolkit
 
 
 def _format_topics(weak_topics):
@@ -11,7 +12,7 @@ def _format_topics(weak_topics):
     return ", ".join(f"{item['subject']}::{item['topic']} ({item['mastery']})" for item in weak_topics)
 
 
-def main():
+def run_adaptive_quiz():
     questions = load_questions()
     if not questions:
         print("No questions found. Add JSON files under data/ or use questions.json as a fallback.")
@@ -95,6 +96,19 @@ def main():
     print("Average time:", report["average_time"], "seconds")
     print("Average confidence:", report["average_confidence"])
     print("Weak topics:", _format_topics(report["weak_topics"]))
+
+
+def main():
+    print("Adaptive AI Tutor")
+    print("1. Adaptive quiz tutor")
+    print("2. Educational response toolkit")
+
+    choice = input("Choose a mode [1/2]: ").strip()
+    if choice == "2":
+        run_response_toolkit()
+        return
+
+    run_adaptive_quiz()
 
 
 if __name__ == "__main__":
