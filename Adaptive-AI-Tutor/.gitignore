@@ -1,0 +1,129 @@
+# =========================
+# Python
+# =========================
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual Environment
+.venv/
+venv/
+env/
+
+# =========================
+# Environment Variables
+# =========================
+.env
+.env.local
+.env.production
+
+# =========================
+# IDE / Editor
+# =========================
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# =========================
+# OS Files
+# =========================
+.DS_Store
+Thumbs.db
+
+# =========================
+# Logs
+# =========================
+*.log
+logs/
+
+# =========================
+# Testing / Coverage
+# =========================
+.pytest_cache/
+.coverage
+htmlcov/
+
+# =========================
+# Build / Distribution
+# =========================
+build/
+dist/
+*.egg-info/
+
+# =========================
+# Jupyter
+# =========================
+.ipynb_checkpoints/
+
+# =========================
+# Node / React Frontend
+# =========================
+node_modules/
+.next/
+out/
+coverage/
+
+# React Build
+frontend/build/
+frontend/dist/
+
+# =========================
+# Tailwind Cache
+# =========================
+.tailwindcache/
+
+# =========================
+# Database Files
+# =========================
+*.sqlite3
+*.db
+
+# =========================
+# AI / Model Cache
+# =========================
+models/
+cache/
+ollama_models/
+
+# =========================
+# Temporary Files
+# =========================
+tmp/
+temp/
+
+# =========================
+# Mac/Linux Hidden Files
+# =========================
+.Trashes
+.fseventsd
+
+# =========================
+# Runtime Files
+# =========================
+*.pid
+*.seed
+
+# =========================
+# API Keys / Secrets
+# =========================
+secrets.json
+credentials.json
+
+# =========================
+# Matplotlib / Analytics
+# =========================
+*.png
+*.svg
+*.pdf
+
+# =========================
+# Generated Reports
+# =========================
+reports/
+analytics_output/
+
+# =========================
+# Optional Uploads
+# =========================
+uploads/

@@ -112,7 +112,7 @@ def _sort_candidates(candidates, target_difficulty, subject_filter, reinforcemen
                 confidence_trend=float(difficulty_metrics.get("confidence_trend", 50.0)),
                 sample_size=int(difficulty_metrics.get("sample_size", 0)),
                 topic=str(question.get("topic", "")),
-                tags=list(question.get("tags", [])),
+                tags=list(question.get("tags", [])),    
                 prerequisites=list(question.get("prerequisites", [])),
                 code_features=list(difficulty_metrics.get("code_features", question.get("code_features", []))),
             )
